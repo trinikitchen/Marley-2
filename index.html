@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marley's One Stop | Ocoee's Finest Smoke Shop 🔥🌿</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap');
+    
+    :root {
+      --primary: #10b981;
+    }
+    .tail-container {
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .heading-font {
+      font-family: 'Playfair Display', sans-serif;
+    }
+    .hero-bg {
+      background-image: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.85)), 
+                        url('https://picsum.photos/id/1015/2000/1200');
+      background-size: cover;
+      background-position: center;
+    }
+    .fire-logo {
+      filter: drop-shadow(0 0 15px #f59e0b);
+    }
+  </style>
+</head>
+<body class="tail-container bg-zinc-950 text-zinc-100 overflow-x-hidden">
+  <!-- Age Gate -->
+  <div id="ageGate" class="fixed inset-0 bg-black/95 flex items-center justify-center z-50">
+    <div class="max-w-md mx-auto text-center px-8">
+      <div class="text-7xl mb-6">🔥🌿</div>
+      <h1 class="heading-font text-5xl font-bold mb-4 tracking-tight">Marley's One Stop</h1>
+      <p class="text-2xl mb-10">You 21+ or what?</p>
+      <div class="flex gap-4 justify-center">
+        <button onclick="enterSite()" 
+                class="px-12 py-5 bg-gradient-to-r from-emerald-600 to-orange-600 hover:brightness-110 transition text-white font-semibold rounded-3xl text-xl shadow-xl">
+          YES, I'M 21+
+        </button>
+        <button onclick="showNoEntry()" 
+                class="px-12 py-5 bg-zinc-800 hover:bg-zinc-700 transition font-semibold rounded-3xl text-xl">
+          Nah
+        </button>
+      </div>
+      <p class="text-xs text-zinc-500 mt-12">Must be 21+ • Valid ID required • Good vibes only</p>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="bg-black/90 backdrop-blur-lg fixed w-full z-40 border-b border-zinc-800">
+    <div class="max-w-5xl mx-auto px-6 py-5 flex justify-between items-center">
+      <div class="flex items-center gap-3">
+        <!-- Embedded Fire + Leaf Logo -->
+        <svg width="52" height="52" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="fire-logo">
+          <path d="M50 10 Q65 35 70 55 Q68 75 50 88 Q32 75 30 55 Q35 35 50 10" fill="#f59e0b"/>
+          <path d="M50 15 Q62 32 65 50 Q63 68 50 80 Q37 68 35 50 Q38 32 50 15" fill="#10b981"/>
+          <circle cx="50" cy="45" r="12" fill="#eab308"/>
+        </svg>
+        <div>
+          <span class="heading-font text-3xl font-bold tracking-tighter">Marley's</span>
+          <span class="text-orange-400 text-sm block -mt-1 font-medium">ONE STOP 🔥</span>
+        </div>
+      </div>
+      
+      <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+        <a href="#products" class="hover:text-orange-400 transition">Fire Products</a>
+        <a href="#about" class="hover:text-orange-400 transition">The Vibes</a>
+        <a href="#hours" class="hover:text-orange-400 transition">Pull Up</a>
+      </div>
+      
+      <div class="flex items-center gap-4">
+        <a href="tel:4070000000" class="hidden sm:flex items-center gap-2 text-sm hover:text-orange-400 transition">
+          <i class="fa-solid fa-phone"></i>
+          <span>(407) 000-0000</span>
+        </a>
+        <button onclick="toggleMobileMenu()" class="md:hidden text-3xl">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero-bg h-screen flex items-center pt-20">
+    <div class="max-w-5xl mx-auto px-6 text-center">
+      <div class="inline-flex items-center gap-3 bg-black/70 px-8 py-3 rounded-full mb-8 text-lg font-medium">
+        <span class="text-orange-400">🌱 OCOEE, FL</span>
+        <span class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></span>
+        <span class="text-emerald-400">OPEN RIGHT NOW</span>
+      </div>
+      
+      <h1 class="heading-font text-6xl md:text-7xl font-bold leading-none mb-6 tracking-tighter">
+        GAS. GLASS.<br>GOOD VIBES.
+      </h1>
+      <p class="text-2xl md:text-3xl text-zinc-300 max-w-2xl mx-auto mb-12">
+        Premium THCA • Fire vapes • Exotic glass<br>
+        <span class="text-orange-400">Your neighborhood plug for the good stuff.</span>
+      </p>
+      
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="#products" class="px-12 py-5 bg-gradient-to-r from-orange-500 to-amber-500 hover:brightness-110 transition rounded-3xl font-bold text-xl inline-flex items-center justify-center gap-3 shadow-2xl">
+          🔥 SEE THE MENU
+        </a>
+        <a href="#hours" class="px-12 py-5 border-2 border-white/70 hover:bg-white/10 transition rounded-3xl font-semibold text-xl">
+          PULL UP ON US
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products -->
+  <section id="products" class="py-24 bg-zinc-900">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <span class="text-orange-400 text-sm tracking-[3px] font-medium">FRESH DROPS DAILY</span>
+        <h2 class="heading-font text-6xl font-bold mt-3">500+ Hits in the Spot</h2>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="bg-zinc-800/70 border border-orange-900/50 rounded-3xl p-9 hover:border-orange-400 transition group">
+          <div class="text-7xl mb-6">💨</div>
+          <h3 class="text-3xl font-bold mb-3">Nicotine Vapes</h3>
+          <p class="text-zinc-400">Disposables, pods, and salt nic that slap. Top brands always in stock.</p>
+          <span class="mt-8 text-xs uppercase tracking-widest bg-black/50 px-5 py-2 rounded-2xl inline-block">In Store Only</span>
+        </div>
+        
+        <div class="bg-zinc-800/70 border border-orange-900/50 rounded-3xl p-9 hover:border-orange-400 transition group">
+          <div class="text-7xl mb-6">🌿</div>
+          <h3 class="text-3xl font-bold mb-3">THCA Flower</h3>
+          <p class="text-zinc-400">Premium hemp-derived, lab-tested, sticky &amp; loud. Pre-rolls too.</p>
+          <span class="mt-8 text-xs uppercase tracking-widest bg-black/50 px-5 py-2 rounded-2xl inline-block">In Store Only</span>
+        </div>
+        
+        <div class="bg-zinc-800/70 border border-orange-900/50 rounded-3xl p-9 hover:border-orange-400 transition group">
+          <div class="text-7xl mb-6">💎</div>
+          <h3 class="text-3xl font-bold mb-3">THCA Concentrates</h3>
+          <p class="text-zinc-400">Diamonds, live resin, wax — straight gas for the dab heads.</p>
+          <span class="mt-8 text-xs uppercase tracking-widest bg-black/50 px-5 py-2 rounded-2xl inline-block">In Store Only</span>
+        </div>
+        
+        <div class="bg-zinc-800/70 border border-orange-900/50 rounded-3xl p-9 hover:border-orange-400 transition group">
+          <div class="text-7xl mb-6">🧪</div>
+          <h3 class="text-3xl font-bold mb-3">CBD • Delta • Kratom</h3>
+          <p class="text-zinc-400">Gummies, oils, Delta-8/9, and strong kratom for the real ones.</p>
+          <span class="mt-8 text-xs uppercase tracking-widest bg-black/50 px-5 py-2 rounded-2xl inline-block">In Store Only</span>
+        </div>
+        
+        <div class="bg-zinc-800/70 border border-orange-900/50 rounded-3xl p-9 hover:border-orange-400 transition group">
+          <div class="text-7xl mb-6">🪟</div>
+          <h3 class="text-3xl font-bold mb-3">Glass &amp; Pipes</h3>
+          <p class="text-zinc-400">Bangers, rigs, bubblers, spoons — the cleanest glass in Ocoee.</p>
+          <span class="mt-8 text-xs uppercase tracking-widest bg-black/50 px-5 py-2 rounded-2xl inline-block">In Store Only</span>
+        </div>
+        
+        <div class="bg-zinc-800/70 border border-orange-900/50 rounded-3xl p-9 hover:border-orange-400 transition group">
+          <div class="text-7xl mb-6">🌀</div>
+          <h3 class="text-3xl font-bold mb-3">Accessories</h3>
+          <p class="text-zinc-400">Grinders, RAW papers, trays, lighters, stash jars — everything you need.</p>
+          <span class="mt-8 text-xs uppercase tracking-widest bg-black/50 px-5 py-2 rounded-2xl inline-block">In Store Only</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Story -->
+  <section id="about" class="py-24">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="grid md:grid-cols-2 gap-16 items-center">
+        <div>
+          <span class="text-orange-400 tracking-widest">THE VIBES</span>
+          <h2 class="heading-font text-6xl font-bold leading-none mt-4">One Stop.<br>No Cap. All Gas.</h2>
+          <div class="mt-10 prose prose-invert text-lg">
+            <p>Marley's One Stop is Ocoee's real smoke spot. Not a chain — just your locals who actually smoke and know what's good.</p>
+            <p>Whether you need a fire disposable, some loud THCA, or a fresh piece to elevate the session, we got you. Walk in faded, leave happy.</p>
+          </div>
+        </div>
+        <div class="bg-gradient-to-br from-zinc-900 to-black border border-orange-900/30 rounded-3xl p-12">
+          <div class="text-7xl mb-6">"Straight fire every time. Best shop in Central FL 🔥"</div>
+          <p class="text-orange-400">— Every regular we got</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hours & Location -->
+  <section id="hours" class="py-24 bg-zinc-900">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="grid md:grid-cols-2 gap-16">
+        <div>
+          <h2 class="heading-font text-6xl font-bold mb-10">Pull Up</h2>
+          
+          <div class="space-y-10">
+            <div>
+              <h3 class="uppercase text-sm tracking-widest text-zinc-400 mb-4">HOURS</h3>
+              <div class="space-y-4 text-lg">
+                <div class="flex justify-between"><span>Mon–Thu</span><span>10AM – 9PM</span></div>
+                <div class="flex justify-between"><span>Fri–Sat</span><span>10AM – 10PM</span></div>
+                <div class="flex justify-between text-orange-400 font-medium"><span>Sunday</span><span>11AM – 8PM</span></div>
+              </div>
+            </div>
+            
+            <div>
+              <h3 class="uppercase text-sm tracking-widest text-zinc-400 mb-4">LOCATION</h3>
+              <p class="text-3xl leading-tight">Marley's One Stop Smoke Shop<br>Ocoee, Florida</p>
+              <a href="https://maps.google.com" target="_blank" class="mt-6 inline-flex items-center gap-3 text-orange-400 text-lg hover:underline">
+                Get Directions <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </a>
+            </div>
+            
+            <div>
+              <h3 class="uppercase text-sm tracking-widest text-zinc-400 mb-4">HIT US UP</h3>
+              <a href="tel:4070000000" class="text-4xl font-light hover:text-orange-400">(407) 000-0000</a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="bg-black border border-orange-500/20 rounded-3xl p-10 flex flex-col justify-between">
+          <div class="space-y-6">
+            <div class="flex items-center gap-4 text-2xl">
+              <span>✅</span>
+              <span>21+ Only • Real ID</span>
+            </div>
+            <div class="flex items-center gap-4 text-2xl">
+              <span>✅</span>
+              <span>Lab-Tested THCA</span>
+            </div>
+            <div class="flex items-center gap-4 text-2xl">
+              <span>✅</span>
+              <span>Best Prices in Ocoee</span>
+            </div>
+          </div>
+          
+          <div class="mt-16 pt-8 border-t border-zinc-700">
+            <div class="text-emerald-400 text-sm">TODAY IS SUNDAY</div>
+            <div class="text-5xl font-bold text-orange-400">Open till 8PM</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="py-20">
+    <div class="max-w-2xl mx-auto text-center px-6">
+      <h2 class="heading-font text-5xl font-bold mb-4">Stay High on Deals</h2>
+      <p class="text-zinc-400 mb-8">New drops, restocks, and secret sales straight to your phone/email.</p>
+      
+      <form class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+        <input type="email" placeholder="your@email.com" 
+               class="flex-1 bg-zinc-900 border border-zinc-700 rounded-3xl px-8 py-6 focus:outline-none focus:border-orange-400">
+        <button type="submit"
+                class="px-12 py-6 bg-gradient-to-r from-orange-500 to-amber-500 font-bold rounded-3xl text-lg">
+          SUBSCRIBE
+        </button>
+      </form>
+      <p class="text-xs text-zinc-500 mt-8">No cap. No spam. 21+ only.</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-black py-16 border-t border-zinc-800">
+    <div class="max-w-5xl mx-auto px-6 text-center">
+      <div class="flex justify-center mb-8">
+        <div class="flex items-center gap-4">
+          <svg width="48" height="48" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M50 10 Q65 35 70 55 Q68 75 50 88 Q32 75 30 55 Q35 35 50 10" fill="#f59e0b"/>
+            <path d="M50 15 Q62 32 65 50 Q63 68 50 80 Q37 68 35 50 Q38 32 50 15" fill="#10b981"/>
+          </svg>
+          <span class="heading-font text-4xl font-bold tracking-tighter">Marley's One Stop</span>
+        </div>
+      </div>
+      
+      <p class="text-zinc-500">
+        Ocoee, Florida • 21+ • Hemp-Derived THCA (&lt;0.3% Δ9 THC)<br>
+        Good People. Loud Flower. Clean Glass.
+      </p>
+      
+      <div class="mt-12 text-xs text-zinc-600">
+        © 2026 Marley's One Stop Smoke Shop • All Rights Reserved
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="hidden fixed inset-0 bg-zinc-950 z-50 pt-20">
+    <div class="flex flex-col text-3xl font-medium p-10 space-y-10">
+      <a href="#products" onclick="toggleMobileMenu()" class="hover:text-orange-400">Fire Products</a>
+      <a href="#about" onclick="toggleMobileMenu()" class="hover:text-orange-400">The Vibes</a>
+      <a href="#hours" onclick="toggleMobileMenu()" class="hover:text-orange-400">Pull Up</a>
+      <a href="tel:4070000000" class="pt-10 text-orange-400">Call (407) 000-0000</a>
+    </div>
+  </div>
+
+  <script>
+    function enterSite() {
+      document.getElementById('ageGate').style.display = 'none';
+    }
+    
+    function showNoEntry() {
+      alert("You gotta be 21+ fam. Come back when you're legal 💨");
+    }
+    
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+    
+    console.log('%cMarley\'s One Stop – Built Different 🔥', 'color:#f59e0b; font-size:16px; font-weight:bold');
+  </script>
+</body>
+</html>
